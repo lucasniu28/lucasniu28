@@ -6,6 +6,7 @@
   <title>Lucas Niu · Projects</title>
   <link rel="stylesheet" href="style.css">
   <script defer src="waves.js"></script>
+  <script defer src="projects.js"></script>
 </head>
 <body>
 <canvas id="waves" aria-hidden="true"></canvas>
@@ -24,35 +25,7 @@
 </header>
 <main id="main">
   <h1>projects</h1>
-  <!-- Add an image or schematic inside its article, before the tools line. -->
-  <article id="ris">
-    <h2>Reinforcement learning for a reconfigurable intelligent surface</h2>
-    <p>How close can a learning agent get to optimal received power when the transmitter and receiver move?</p>
-    <p>I built a custom Gymnasium environment to model signal propagation and phase shifts across a 2 × 2 reconfigurable intelligent surface (RIS). I derived the reward from a closed-form received-power equation and tuned its scale over 50+ training runs to make convergence faster and more stable.</p>
-    <p>I benchmarked A2C and PPO agents. Training reached <strong>98% of the calculated optimal received power</strong> and recovered to at least 95% after randomized shifts in transmitter and receiver positions.</p>
-    <p class="meta">Python · Gymnasium · A2C · PPO</p>
-  </article>
-  <article id="bms">
-    <h2>BMS primary board</h2>
-    <p class="meta">Illini Electric Motorsports</p>
-    <p>The shutdown buffer on the battery management system’s primary board had a <strong>150 ms discharge target</strong>. I redesigned the buffer by adjusting capacitor values and verified the RC timing against that target in LTspice.</p>
-    <p>I’m laying out the four-layer PCB in Altium Designer, including component placement, routing, and design rule checks.</p>
-    <p class="meta">LTspice · Altium Designer</p>
-  </article>
-  <article id="rtml">
-    <h2>Ready-to-Move Light circuit</h2>
-    <p class="meta">Illini Electric Motorsports</p>
-    <p>Replacing the optocoupler with an isolation amplifier meant the light circuit needed to handle a differential output. I added an op-amp subtractor to recover the voltage difference and a comparator to sense the switching threshold.</p>
-    <p>The redesign reduced IC current draw <strong>from milliamps to nanoamps</strong>. I verified the circuit in PSpice.</p>
-    <p class="meta">PSpice</p>
-  </article>
-  <article id="bungee">
-    <h2>Elastic bungee drop model</h2>
-    <p>For Science Olympiad, I needed to predict how close a falling mass would come to the ground as the drop height and mass changed.</p>
-    <p>I modeled the elastic and inelastic segments of the cord, fit a 3D quadratic regression to trial data with scikit-learn, and plotted the fit with Matplotlib.</p>
-    <p>I placed <strong>9th at Science Olympiad Nationals</strong> with a combined ground-clearance error of 8.3 cm over three trials.</p>
-    <p class="meta">Python · scikit-learn · Matplotlib</p>
-  </article>
+  <div id="projects"></div>
 </main>
 </body>
 </html>

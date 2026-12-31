@@ -47,7 +47,6 @@ projects.forEach((project, i) => {
   element(copy, detail ? 'h1' : 'h2', project.title);
   if (detail) element(copy,'div','TL;DR','meta');
   element(copy,'p',project.summary);
-  element(copy,'p',project.metrics.join('  ·  '),'metrics');
   if (list) element(row,'span','↗','arrow').setAttribute('aria-hidden','true');
   if (detail) document.title = project.title + ' · Lucas Niu';
 });

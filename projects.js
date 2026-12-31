@@ -4,28 +4,26 @@ const projects = [
   {
     slug: 'ris',
     title: 'Reinforcement learning for a reconfigurable intelligent surface',
-    status: 'Simulation only',
-    summary: 'I trained agents to adjust phase shifts on a 2 × 2 surface to maximize received power.',
-    metrics: ['98% of calculated optimal received power', 'A2C/PPO', 'Gymnasium']
+    summary: 'Built a custom Gymnasium environment for a 2x2 Reconfigurable Intelligent Surface (RIS), modeling phase shifts and signal propagation for reinforcement learning.',
+    //metrics: ['98% of calculated optimal received power', 'A2C/PPO', 'Gymnasium']
   },
   {
     slug: 'bms',
-    title: 'BMS primary board',
-    status: 'In progress',
-    summary: 'I redesigned the shutdown buffer for the battery management system and am laying out the board.',
-    metrics: ['4-layer PCB', 'Altium Designer', '150 ms discharge target']
+    title: 'BMS Primary Shutdown Buffer',
+    summary: 'Redesigned the Battery Management System (BMS) Primary PCB shutdown buffer circuit, adjusting capacitor values and validating RC timing in LTspice to meet the 150 ms discharge target.',
+    //metrics: ['4-layer PCB', 'Altium Designer', '150 ms discharge target']
   },
   {
     slug: 'rtml',
     title: 'Ready-to-Move Light circuit',
-    summary: 'I redesigned the light circuit around an isolation amplifier to reduce IC current draw.',
-    metrics: ['mA → nA IC current draw', 'Isolation amplifier', 'PSpice']
+    summary: 'Redesigned the Ready-to-Move Light circuit around an isolation amplifier IC, adding op-amp circuits for differential subtraction and voltage-sensing, reducing IC current draw from mA to nA.',
+    //metrics: ['mA → nA IC current draw', 'Isolation amplifier', 'PSpice']
   },
   {
     slug: 'bungee',
-    title: 'Elastic bungee drop model',
-    summary: 'I modeled how drop height and mass affect ground clearance in a bungee drop.',
-    metrics: ['8.3 cm combined error', '9th at Science Olympiad Nationals', 'scikit-learn']
+    title: 'Elastic Bungee Drop Model',
+    summary: 'Modeled elastic and inelastic bungee segments, fitting a 3D quadratic regression in scikit-learn to trial data to predict drops and visualize results with Matplotlib.',
+    //metrics: ['8.3 cm combined error', '9th at Science Olympiad Nationals', 'scikit-learn']
   }
 ];
 

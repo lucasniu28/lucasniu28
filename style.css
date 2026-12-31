@@ -1,47 +1,35 @@
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap');
 :root {
-  --paper:#f2f0e9; --ink:#16181d; --blue:#2b44ff; --gray:#575961; --line:#bcbbb4;
+  color-scheme:dark; --paper:#16181d; --ink:#f2f0e9; --blue:#91a4ff; --gray:#b9bbc5; --line:#50525b;
   --mono:'IBM Plex Mono',Consolas,monospace;
   background:var(--paper); color:var(--ink);
 }
-:root.dark {color-scheme:dark; --paper:#16181d; --ink:#f2f0e9; --blue:#91a4ff; --gray:#b9bbc5; --line:#50525b}
 * {box-sizing:border-box}
 body {font:19px/1.52 Newsreader,Georgia,serif; margin:0 auto; width:min(92%,1030px); display:grid; grid-template-columns:175px minmax(0,705px); gap:7%; padding:clamp(48px,8vh,100px) 0 100px}
 .skip {position:absolute; left:1rem; top:-5rem}
 .skip:focus {top:1rem}
 header {position:sticky; top:48px; align-self:start}
 .mark {display:block; width:54px; margin:5px 0 42px}
-a, button {color:var(--blue); text-underline-offset:4px; text-decoration-thickness:1px}
-a:hover,button:hover {text-decoration:underline; text-decoration-thickness:2px}
+a {color:var(--blue); text-underline-offset:4px; text-decoration-thickness:1px}
+a:hover {text-decoration:underline; text-decoration-thickness:2px}
 :focus-visible {outline:2px solid var(--blue); outline-offset:4px}
-nav,button,.meta,.links,figcaption,.caption,dt,.date,article:before {font:13px/1.6 var(--mono)}
+nav,.meta,.links,dt,.date,article:before {font:13px/1.6 var(--mono)}
 nav a {display:block; padding:11px 0; border-top:1px solid var(--line); text-decoration:none; color:inherit; font-size:15px}
 nav a:last-child {border-bottom:1px solid var(--line)}
 nav span {font-size:12px; margin-right:18px; color:var(--gray)}
-[aria-current], [aria-current] span, .date, b, dt {color:var(--blue)}
-button {border:0; background:none; padding:6px 0; cursor:pointer}
-#theme {margin-top:24px; color:var(--gray)}
-#theme span:first-child {font:20px Georgia; vertical-align:middle}
-h1,h2,p,figure,dl,dd,ul,ol {margin:0}
+[aria-current], [aria-current] span, .date, dt {color:var(--blue)}
+h1,h2,p,dl,dd,ul,ol {margin:0}
 h1,h2 {font-weight:500; line-height:1.07; letter-spacing:-.04em}
 h1 {font-size:clamp(55px,6.4vw,84px); margin-bottom:18px}
 h2 {font-size:clamp(29px,3vw,36px); margin-bottom:16px; letter-spacing:-.025em}
 p+p {margin-top:14px}
 .intro {font-size:clamp(21px,2vw,24px); line-height:1.36; max-width:59ch; text-wrap:pretty}
-.meta,.caption {color:var(--gray)}
+.meta {color:var(--gray)}
 .links {display:flex; flex-wrap:wrap; gap:10px 24px; margin-top:18px; font-size:14px}
 .links a {text-decoration:none}
 .links a:hover {text-decoration:underline}
-figure,section,article {margin-top:44px; border-top:1px solid var(--line); padding-top:26px}
-figure {padding:0}
-figcaption,.caption {display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:5px; font-size:12px}
-figcaption {text-transform:uppercase; letter-spacing:.06em; min-height:48px}
-b {font-weight:500}
-.graph {border:1px solid var(--line)}
-canvas {display:block; width:100%; height:clamp(215px,22vw,292px); cursor:crosshair; touch-action:none}
-#phases {display:grid; grid-template-columns:repeat(8,1fr); text-align:center; margin:auto; width:80%; font:13px/2.4 var(--mono)}
-.caption {margin:10px 0 20px}
-figure p {font-size:18px}
+section,article {margin-top:44px; border-top:1px solid var(--line); padding-top:26px}
+#waves {position:fixed; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none}
 .courses {list-style:none; padding:0; columns:2; line-height:1.65; font-size:18px}
 .courses li {break-inside:avoid}
 dl {display:grid; grid-template-columns:110px 1fr; gap:12px}
@@ -59,7 +47,7 @@ article img {max-width:100%; height:auto}
 @media(max-width:850px) {
   body {display:block; width:min(90%,705px); padding-top:24px}
   header {display:grid; grid-template-columns:1fr auto; align-items:center; position:static; margin-bottom:38px}
-  .mark,#theme {margin:0}
+  .mark {margin:0}
   nav {grid-area:2/1/3/3; display:flex; justify-content:space-between; border-block:1px solid var(--line); margin-top:14px}
   nav a,nav a:last-child {border:0; font-size:14px}
   nav span {margin-right:6px}
@@ -67,12 +55,9 @@ article img {max-width:100%; height:auto}
 @media(max-width:600px) {
   .courses {columns:1}
   .links {gap:10px 16px; font-size:13px}
-  .meta,.caption,figcaption {font-size:12px}
-  #phases {width:96%; font-size:clamp(10px,3vw,13px)}
+  .meta {font-size:12px}
   dl {grid-template-columns:1fr; gap:4px}
   dd {margin-bottom:10px}
   .timeline li {padding-left:20px}
   nav span {display:none}
-  figure {margin-top:32px}
-  .caption {display:grid}
 }

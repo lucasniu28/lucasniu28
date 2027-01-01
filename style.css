@@ -62,20 +62,27 @@ dt {padding-top:4px}
 }
 
 /* Project index and detail pages */
-.metrics {font:12px/1.5 var(--mono)}
 a.meta {color:var(--blue)}
 #projects {margin-top:14px; border-bottom:1px solid var(--line)}
 .entry {display:grid; grid-template-columns:minmax(0,1fr) 20px; gap:20px; padding:22px 0; border-top:1px solid var(--line); text-decoration:none; color:inherit; font-size:17px; line-height:1.35}
 .entry:hover {text-decoration:none}
 .entry:hover h2,.arrow {color:var(--blue)}
 .entry h2 {font-size:26px; line-height:1.1; font-weight:500; margin:6px 0; letter-spacing:-.02em}
-.metrics {margin-top:8px; color:var(--gray)}
-#overview {margin-top:24px}
-#overview h1 {font-size:clamp(34px,4vw,48px); margin:12px 0 24px; text-wrap:balance}
-#overview .meta {color:var(--blue)}
-#overview .metrics {font-size:14px}
-details {margin-top:18px; border-top:1px solid var(--line); padding-top:12px}
-summary {cursor:pointer; color:var(--blue)}
+/* Notebook entries: paragraphs and captioned images in reading order. */
+.notebook {min-width:0; overflow-wrap:anywhere}
+.folio {display:flex; justify-content:space-between; align-items:center; font:13px/1.6 var(--mono); color:var(--gray)}
+.folio span {letter-spacing:.08em}
+.folio a {text-decoration:none}
+.folio a:hover {text-decoration:underline}
+.notebook article {counter-reset:illustration}
+.notebook h1 {font-size:clamp(34px,4vw,50px); line-height:1.08; text-wrap:balance; margin:24px 0 28px; padding-bottom:24px; border-bottom:1px solid var(--line)}
+.notebook p {max-width:62ch; font-size:clamp(18px,1.6vw,21px); line-height:1.58; text-wrap:pretty}
+.notebook p+p {margin-top:1em}
+.notebook figure {margin:2rem 0; counter-increment:illustration}
+.notebook img {display:block; max-width:100%; height:auto; margin-inline:auto}
+.notebook figcaption {margin-top:10px; color:var(--gray); font:13px/1.55 var(--mono)}
+.notebook figcaption::before {content:"FIG. " counter(illustration,decimal-leading-zero) "  "; white-space:pre; color:var(--blue)}
+.notebook footer {margin-top:38px; padding-top:16px; border-top:1px solid var(--line); justify-content:flex-end}
 
 @media(max-width:600px){
   .entry {display:block; padding:16px 0; font-size:16px}

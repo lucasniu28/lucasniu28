@@ -3,10 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lucas Niu · Projects</title>
-  <link rel="stylesheet" href="style.css">
+  <title>BMS Primary Shutdown Buffer · Lucas Niu</title>
+  <link rel="stylesheet" href="style.css?v=notes">
   <script defer src="waves.js"></script>
-  <script defer src="projects.js"></script>
 </head>
 <body>
 <canvas id="waves" aria-hidden="true"></canvas>
@@ -23,31 +22,31 @@
     <a href="experience.html"><span>03</span>experience</a>
   </nav>
 </header>
-<main id="main">
-  <a class="meta" href="projects.html">← all projects</a>
-  <div id="overview" data-slug="bms"></div>
-  <section>
-    <h2>design process</h2>
-    <p>For Illini Electric Motorsports, I adjusted capacitor values in the shutdown buffer. The four-layer layout in Altium Designer is in progress, including placement, routing and design rule checks.</p>
-  </section>
-  <section>
-    <h2>trade-offs</h2>
-    <p class="meta">TODO · Which capacitor values did you compare?</p>
-  </section>
-  <section>
-    <h2>testing and validation</h2>
-    <p>I checked the RC timing in LTspice against the 150 ms discharge target.</p>
-    <!-- When a real file is available, uncomment and edit this block.
-    <details>
-      <summary>Technical notes</summary>
-      <a href="notes.pdf">Read the PDF</a>
-    </details>
+<main id="main" class="notebook">
+  <div class="folio">
+    <a href="projects.html">← all projects</a>
+    <span>PROJECT 02</span>
+  </div>
+  <article>
+    <h1>BMS Primary Shutdown Buffer</h1>
+
+    <p>The shutdown buffer on the Illini Electric Motorsports battery management system (BMS) had a 150 ms discharge target. I redesigned the buffer on the primary board by adjusting its capacitor values.</p>
+
+    <!-- Copy the figure below anywhere between paragraphs. Remove the comment
+         markers and replace the file path, alt text and caption before saving.
+    <figure>
+      <img src="images/bms/example.png" alt="Describe what the image shows" loading="lazy">
+      <figcaption>Explain what to notice in this image.</figcaption>
+    </figure>
     -->
-  </section>
-  <section>
-    <h2>lessons learned</h2>
-    <p class="meta">TODO · Add a takeaway from testing.</p>
-  </section>
+
+    <p>I simulated the discharge in LTspice to check the RC timing against that target.</p>
+
+    <p>I’m now laying out the four-layer primary board in Altium Designer. That work includes placing components, routing traces, and checking the layout against the design rules.</p>
+  </article>
+  <footer class="folio">
+    <a href="rtml.html" aria-label="Next project: Ready-to-Move Light circuit">next project →</a>
+  </footer>
 </main>
 </body>
 </html>

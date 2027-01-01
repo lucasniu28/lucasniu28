@@ -1,5 +1,5 @@
 // Add a project by copying an entry and its matching HTML file.
-// Use the same slug for both.
+// Edit the index summaries here and the notebook entries in each slug.html file.
 const projects = [
   {
     slug: 'ris',
@@ -36,17 +36,13 @@ function element(parent, tag, text, className) {
 }
 
 const list = document.querySelector('#projects');
-const detail = document.querySelector('#overview');
-projects.forEach((project, i) => {
-  if (detail && detail.dataset.slug !== project.slug) return;
+if (list) projects.forEach((project, i) => {
   const number = String(i+1).padStart(2,'0');
-  const row = list ? element(list, 'a', '', 'entry') : detail;
-  if (list) row.href = project.slug + '.html';
+  const row = element(list, 'a', '', 'entry');
+  row.href = project.slug + '.html';
   const copy = element(row,'div','','copy');
   element(copy,'div','PROJECT ' + number + (project.status ? ' / ' + project.status : ''),'date');
-  element(copy, detail ? 'h1' : 'h2', project.title);
-  if (detail) element(copy,'div','TL;DR','meta');
+  element(copy,'h2',project.title);
   element(copy,'p',project.summary);
-  if (list) element(row,'span','↗','arrow').setAttribute('aria-hidden','true');
-  if (detail) document.title = project.title + ' · Lucas Niu';
+  element(row,'span','↗','arrow').setAttribute('aria-hidden','true');
 });

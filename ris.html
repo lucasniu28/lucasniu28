@@ -3,10 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lucas Niu · Projects</title>
-  <link rel="stylesheet" href="style.css">
+  <title>Reinforcement learning for a reconfigurable intelligent surface · Lucas Niu</title>
+  <link rel="stylesheet" href="style.css?v=notes">
   <script defer src="waves.js"></script>
-  <script defer src="projects.js"></script>
 </head>
 <body>
 <canvas id="waves" aria-hidden="true"></canvas>
@@ -23,31 +22,31 @@
     <a href="experience.html"><span>03</span>experience</a>
   </nav>
 </header>
-<main id="main">
-  <a class="meta" href="projects.html">← all projects</a>
-  <div id="overview" data-slug="ris"></div>
-  <section>
-    <h2>design process</h2>
-    <p>I built a custom Gymnasium environment for phase shifts and signal propagation. I derived the reward from a closed-form received-power equation and tuned its scale over 50+ training runs.</p>
-  </section>
-  <section>
-    <h2>trade-offs</h2>
-    <p class="meta">TODO · How did you compare the two agents?</p>
-  </section>
-  <section>
-    <h2>testing and validation</h2>
-    <p>I benchmarked A2C and PPO in simulation. Received power reached 98% of the calculated optimum and recovered to at least 95% after randomized shifts in transmitter and receiver positions.</p>
-    <!-- When a real file is available, uncomment and edit this block.
-    <details>
-      <summary>Technical notes</summary>
-      <a href="notes.pdf">Read the PDF</a>
-    </details>
+<main id="main" class="notebook">
+  <div class="folio">
+    <a href="projects.html">← all projects</a>
+    <span>PROJECT 01</span>
+  </div>
+  <article>
+    <h1>Reinforcement learning for a reconfigurable intelligent surface</h1>
+
+    <p>I wanted to see how close a reinforcement learning agent could get to the maximum received power when it could control just four phase shifts. I built a Gymnasium environment that simulates signal propagation through a 2 × 2 reconfigurable intelligent surface (RIS).</p>
+
+    <!-- Copy the figure below anywhere between paragraphs. Remove the comment
+         markers and replace the file path, alt text and caption before saving.
+    <figure>
+      <img src="images/ris/example.png" alt="Describe what the image shows" loading="lazy">
+      <figcaption>Explain what to notice in this image.</figcaption>
+    </figure>
     -->
-  </section>
-  <section>
-    <h2>lessons learned</h2>
-    <p class="meta">TODO · Add a takeaway from testing.</p>
-  </section>
+
+    <p>I used a closed-form equation for received power to calculate the reward. Over more than 50 training runs, I adjusted the reward scale to help the agents converge faster and more consistently.</p>
+
+    <p>I benchmarked A2C and PPO in simulation. Received power reached 98% of the calculated optimum. When I randomly moved the transmitter and receiver, it recovered to at least 95% of the optimum for the new positions.</p>
+  </article>
+  <footer class="folio">
+    <a href="bms.html" aria-label="Next project: BMS Primary Shutdown Buffer">next project →</a>
+  </footer>
 </main>
 </body>
 </html>

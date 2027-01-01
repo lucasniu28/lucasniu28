@@ -3,10 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lucas Niu · Projects</title>
-  <link rel="stylesheet" href="style.css">
+  <title>Ready-to-Move Light circuit · Lucas Niu</title>
+  <link rel="stylesheet" href="style.css?v=notes">
   <script defer src="waves.js"></script>
-  <script defer src="projects.js"></script>
 </head>
 <body>
 <canvas id="waves" aria-hidden="true"></canvas>
@@ -23,31 +22,31 @@
     <a href="experience.html"><span>03</span>experience</a>
   </nav>
 </header>
-<main id="main">
-  <a class="meta" href="projects.html">← all projects</a>
-  <div id="overview" data-slug="rtml"></div>
-  <section>
-    <h2>design process</h2>
-    <p>For Illini Electric Motorsports, I added op-amp stages for differential subtraction and voltage sensing around the isolation amplifier.</p>
-  </section>
-  <section>
-    <h2>trade-offs</h2>
-    <p class="meta">TODO · What constraints shaped the amplifier choice?</p>
-  </section>
-  <section>
-    <h2>testing and validation</h2>
-    <p>I verified the redesign in PSpice. IC current draw dropped from the milliamp range to the nanoamp range.</p>
-    <!-- When a real file is available, uncomment and edit this block.
-    <details>
-      <summary>Technical notes</summary>
-      <a href="notes.pdf">Read the PDF</a>
-    </details>
+<main id="main" class="notebook">
+  <div class="folio">
+    <a href="projects.html">← all projects</a>
+    <span>PROJECT 03</span>
+  </div>
+  <article>
+    <h1>Ready-to-Move Light circuit</h1>
+
+    <p>For the Illini Electric Motorsports Ready-to-Move Light, I replaced an optocoupler with an isolation amplifier. The new IC had a differential output, so the rest of the circuit needed to work with the voltage difference between two signals.</p>
+
+    <!-- Copy the figure below anywhere between paragraphs. Remove the comment
+         markers and replace the file path, alt text and caption before saving.
+    <figure>
+      <img src="images/rtml/example.png" alt="Describe what the image shows" loading="lazy">
+      <figcaption>Explain what to notice in this image.</figcaption>
+    </figure>
     -->
-  </section>
-  <section>
-    <h2>lessons learned</h2>
-    <p class="meta">TODO · Add a takeaway from testing.</p>
-  </section>
+
+    <p>I used an op-amp subtractor to turn that difference into a single voltage. A second op-amp, configured as a comparator, checked whether the voltage crossed the switching threshold for the light.</p>
+
+    <p>I verified the redesign in PSpice. The change brought the IC’s current draw down from milliamps to nanoamps.</p>
+  </article>
+  <footer class="folio">
+    <a href="bungee.html" aria-label="Next project: Elastic Bungee Drop Model">next project →</a>
+  </footer>
 </main>
 </body>
 </html>

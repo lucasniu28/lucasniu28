@@ -3,10 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lucas Niu · Projects</title>
-  <link rel="stylesheet" href="style.css">
+  <title>Elastic Bungee Drop Model · Lucas Niu</title>
+  <link rel="stylesheet" href="style.css?v=notes">
   <script defer src="waves.js"></script>
-  <script defer src="projects.js"></script>
 </head>
 <body>
 <canvas id="waves" aria-hidden="true"></canvas>
@@ -23,31 +22,31 @@
     <a href="experience.html"><span>03</span>experience</a>
   </nav>
 </header>
-<main id="main">
-  <a class="meta" href="projects.html">← all projects</a>
-  <div id="overview" data-slug="bungee"></div>
-  <section>
-    <h2>design process</h2>
-    <p>I modeled the elastic and inelastic segments, fit a 3D quadratic regression to trial data with scikit-learn and plotted the results in Matplotlib.</p>
-  </section>
-  <section>
-    <h2>trade-offs</h2>
-    <p class="meta">TODO · What other fits did you consider?</p>
-  </section>
-  <section>
-    <h2>testing and validation</h2>
-    <p>The combined ground-clearance error was 8.3 cm across three trials with different heights and masses. I placed 9th at Science Olympiad Nationals.</p>
-    <!-- When a real file is available, uncomment and edit this block.
-    <details>
-      <summary>Technical notes</summary>
-      <a href="notes.pdf">Read the PDF</a>
-    </details>
+<main id="main" class="notebook">
+  <div class="folio">
+    <a href="projects.html">← all projects</a>
+    <span>PROJECT 04</span>
+  </div>
+  <article>
+    <h1>Elastic Bungee Drop Model</h1>
+
+    <p>In Science Olympiad’s Bungee Drop event, I needed to predict how close a falling mass would come to the ground. Both the mass and the drop height changed between trials.</p>
+
+    <!-- Copy the figure below anywhere between paragraphs. Remove the comment
+         markers and replace the file path, alt text and caption before saving.
+    <figure>
+      <img src="images/bungee/example.png" alt="Describe what the image shows" loading="lazy">
+      <figcaption>Explain what to notice in this image.</figcaption>
+    </figure>
     -->
-  </section>
-  <section>
-    <h2>lessons learned</h2>
-    <p class="meta">TODO · Add a takeaway from testing.</p>
-  </section>
+
+    <p>I modeled the elastic and inelastic segments of the cord separately. I then used scikit-learn to fit a 3D quadratic regression to the trial data and plotted the predictions with Matplotlib.</p>
+
+    <p>At Science Olympiad Nationals, my combined ground-clearance error was 8.3 cm across three trials. I placed ninth in the event.</p>
+  </article>
+  <footer class="folio">
+    <a href="ris.html" aria-label="Next project: Reinforcement learning for a reconfigurable intelligent surface">next project →</a>
+  </footer>
 </main>
 </body>
 </html>

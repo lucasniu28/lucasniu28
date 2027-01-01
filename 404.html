@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found · Lucas Niu</title>
+  <script>
+    // Preserve bookmarks to project pages originally published at the site root.
+    const oldPages = ['/ris.html', '/bms.html', '/rtml.html', '/bungee.html'];
+    if (oldPages.includes(location.pathname)) {
+      location.replace('/projects' + location.pathname + location.search + location.hash);
+    }
+  </script>
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <main>
+    <h1>page not found</h1>
+    <a href="/projects.html">← all projects</a>
+  </main>
+</body>
+</html>

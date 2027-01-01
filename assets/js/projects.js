@@ -1,5 +1,5 @@
 // Add a project by copying an entry and its matching HTML file.
-// Edit the index summaries here and the notebook entries in each slug.html file.
+// Edit the index summaries here and the notebook entries in each projects/slug.html file.
 const projects = [
   {
     slug: 'ris',
@@ -39,7 +39,7 @@ const list = document.querySelector('#projects');
 if (list) projects.forEach((project, i) => {
   const number = String(i+1).padStart(2,'0');
   const row = element(list, 'a', '', 'entry');
-  row.href = project.slug + '.html';
+  row.href = 'projects/' + project.slug + '.html';
   const copy = element(row,'div','','copy');
   element(copy,'div','PROJECT ' + number + (project.status ? ' / ' + project.status : ''),'date');
   element(copy,'h2',project.title);

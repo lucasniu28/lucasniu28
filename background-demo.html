@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lucas Niu · Background demos</title>
+<style>@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap');
+:root {
+  color-scheme:dark; --paper:#16181d; --ink:#f2f0e9; --blue:#91a4ff; --gray:#b9bbc5; --line:#50525b;
+  --mono:'IBM Plex Mono',Consolas,monospace;
+  background:var(--paper); color:var(--ink);
+}
+* {box-sizing:border-box}
+body {font:19px/1.52 Newsreader,Georgia,serif; margin:0 auto; width:min(92%,1030px); display:grid; grid-template-columns:175px minmax(0,705px); gap:7%; padding:clamp(48px,8vh,100px) 0 100px}
+.skip {position:absolute; left:1rem; top:-5rem}
+.skip:focus {top:1rem}
+header {position:sticky; top:48px; align-self:start}
+.mark {display:block; width:54px; margin:5px 0 42px}
+a {color:var(--blue); text-underline-offset:4px; text-decoration-thickness:1px}
+a:hover {text-decoration:underline; text-decoration-thickness:2px}
+:focus-visible {outline:2px solid var(--blue); outline-offset:4px}
+nav,.meta,.links,dt,.date {font:13px/1.6 var(--mono)}
+nav a {display:block; padding:11px 0; border-top:1px solid var(--line); text-decoration:none; color:inherit; font-size:15px}
+nav a:last-child {border-bottom:1px solid var(--line)}
+nav span {font-size:12px; margin-right:18px; color:var(--gray)}
+[aria-current], [aria-current] span, .date, dt {color:var(--blue)}
+h1,h2,p,dl,dd,ul,ol {margin:0}
+h1,h2 {font-weight:500; line-height:1.07; letter-spacing:-.04em}
+h1 {font-size:clamp(55px,6.4vw,84px); margin-bottom:18px}
+h2 {font-size:clamp(29px,3vw,36px); margin-bottom:16px; letter-spacing:-.025em}
+p+p {margin-top:14px}
+.intro {font-size:clamp(21px,2vw,24px); line-height:1.36; max-width:59ch; text-wrap:pretty}
+.meta {color:var(--gray)}
+.links {display:flex; flex-wrap:wrap; gap:10px 24px; margin-top:18px; font-size:14px}
+.links a {text-decoration:none}
+.links a:hover {text-decoration:underline}
+section {margin-top:44px; border-top:1px solid var(--line); padding-top:26px}
+#waves {position:fixed; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none}
+.courses {list-style:none; padding:0; columns:2; line-height:1.65; font-size:18px}
+.courses li {break-inside:avoid}
+dl {display:grid; grid-template-columns:110px 1fr; gap:12px}
+dt {padding-top:4px}
+.timeline {padding:0; margin:48px 0 0 5px; list-style:none}
+.timeline > li {border-left:1px solid var(--line); padding:0 0 48px 32px; position:relative}
+.timeline > li:last-child {padding-bottom:0}
+.timeline > li:before {content:''; background:var(--blue); width:9px; height:9px; position:absolute; left:-5px; top:6px}
+.duties {list-style:disc; margin-top:16px; padding-left:1.1em}
+.duties li + li {margin-top:12px}
+.duties li::marker {color:var(--blue)}
+.timeline h2 {margin:11px 0 8px}
+.timeline .meta {margin-top:4px}
+@media(max-width:850px) {
+  body {display:block; width:min(90%,705px); padding-top:24px}
+  header {display:grid; grid-template-columns:1fr auto; align-items:center; position:static; margin-bottom:38px}
+  .mark {margin:0}
+  nav {grid-area:2/1/3/3; display:flex; justify-content:space-between; border-block:1px solid var(--line); margin-top:14px}
+  nav a,nav a:last-child {border:0; font-size:14px}
+  nav span {margin-right:6px}
+}
+@media(max-width:600px) {
+  .courses {columns:1}
+  .links {gap:10px 16px; font-size:13px}
+  .meta {font-size:12px}
+  dl {grid-template-columns:1fr; gap:4px}
+  dd {margin-bottom:10px}
+  .timeline > li {padding-left:20px}
+  nav span {display:none}
+}
+
+/* Project index and detail pages */
+a.meta {color:var(--blue)}
+#projects {margin-top:14px; border-bottom:1px solid var(--line)}
+.entry {display:grid; grid-template-columns:minmax(0,1fr) 20px; gap:20px; padding:22px 0; border-top:1px solid var(--line); text-decoration:none; color:inherit; font-size:17px; line-height:1.35}
+.entry:hover {text-decoration:none}
+.entry:hover h2,.arrow {color:var(--blue)}
+.entry h2 {font-size:26px; line-height:1.1; font-weight:500; margin:6px 0; letter-spacing:-.02em}
+/* Notebook entries: paragraphs and captioned images in reading order. */
+.notebook {min-width:0; overflow-wrap:anywhere}
+.folio {display:flex; justify-content:space-between; align-items:center; font:13px/1.6 var(--mono); color:var(--gray)}
+.folio span {letter-spacing:.08em}
+.folio a {text-decoration:none}
+.folio a:hover {text-decoration:underline}
+.notebook article {counter-reset:illustration}
+.notebook h1 {font-size:clamp(34px,4vw,50px); line-height:1.08; text-wrap:balance; margin:24px 0 28px; padding-bottom:24px; border-bottom:1px solid var(--line)}
+.notebook p {max-width:62ch; font-size:clamp(18px,1.6vw,21px); line-height:1.58; text-wrap:pretty}
+.notebook p+p {margin-top:1em}
+.notebook figure {margin:2rem 0; counter-increment:illustration}
+.notebook img {display:block; max-width:100%; height:auto; margin-inline:auto}
+.notebook figcaption {margin-top:10px; color:var(--gray); font:13px/1.55 var(--mono)}
+.notebook figcaption::before {content:"FIG. " counter(illustration,decimal-leading-zero) "  "; white-space:pre; color:var(--blue)}
+.notebook footer {
+  position:sticky;
+  bottom:0;
+  z-index:1;
+  background:var(--paper);
+  margin-top:38px;
+  padding:4px 0 calc(4px + env(safe-area-inset-bottom, 0px));
+  border-top:1px solid var(--line);
+  gap:8px;
+  font-size:clamp(11px,3.4vw,13px);
+}
+.notebook footer a {display:flex; align-items:center; min-height:44px; color:var(--blue)}
+.notebook footer [rel="next"] {margin-left:auto; text-align:right}
+.notebook article a {scroll-margin-bottom:72px}
+
+@media(max-width:600px){
+  .entry {display:block; padding:16px 0; font-size:16px}
+  .entry h2 {font-size:21px}
+  .arrow {display:none}
+  .entry .date {font-size:11px}
+}
+
+body{padding-bottom:220px;row-gap:24px}
+header,main{transition:opacity .25s;text-shadow:0 1px 6px #10141f}
+.clean header,.clean main{opacity:0;pointer-events:none}
+#waves{z-index:0}
+main,header{z-index:1}
+main{position:relative}
+aside{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);width:min(96vw,905px);padding:12px;background:#10131bf2;border:1px solid #424959;border-radius:16px;box-shadow:0 10px 45px #0006;font:13px var(--mono);z-index:5;backdrop-filter:blur(18px)}
+#choices{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+button{cursor:pointer;font:inherit;color:#c8d0e2;background:#1b202c;border:1px solid transparent;border-radius:8px;padding:10px 4px}
+button:hover{background:#293142}
+button[aria-pressed=true]{background:#a4bcff;color:#091329}
+small{font-size:11px;opacity:.75;margin-right:8px}
+.controls,label{display:flex;align-items:center;gap:12px}
+.controls{margin:0 3px 10px}
+.controls button{background:transparent;border:1px solid #434b5f;padding:6px 10px}
+.controls label{margin-left:auto}
+input{accent-color:#94afff;width:105px}
+#hint{color:#a1afc5;font-size:11px}
+@media(max-width:820px){#choices{grid-template-columns:repeat(3,1fr)}#hint{display:none}aside{font-size:12px}.controls{gap:6px}input{width:78px}}
+@media(max-width:535px){.controls strong,small{display:none}.controls label{margin:0 auto 0 0}aside{padding:8px}.controls button{padding:6px}.controls{font-size:11px}label{gap:4px}}
+</style>
+</head>
+<body>
+<canvas id="waves" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a class="mark" href="https://lucasniu28.github.io/index.html" target="_blank" aria-label="Lucas Niu home">
+    <svg width="54" height="42" viewBox="0 0 54 42" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true">
+      <path d="M1 21H9L15 10L21 32L28 2L35 40L41 14L46 21H53"/>
+    </svg>
+  </a>
+  <nav aria-label="Portfolio">
+    <a href="https://lucasniu28.github.io/index.html" target="_blank" aria-current="page"><span>01</span>about me</a>
+    <a href="https://lucasniu28.github.io/projects.html" target="_blank"><span>02</span>projects</a>
+    <a href="https://lucasniu28.github.io/experience.html" target="_blank"><span>03</span>experience</a>
+  </nav>
+</header>
+<main id="main">
+  <h1>Lucas Niu</h1>
+  <p class="intro">I study electrical engineering at UIUC, and I'm interested in circuit design and RF systems.</p>
+  <p class="meta">B.S. Electrical Engineering &nbsp; / &nbsp; May 2029</p>
+  <div class="links">
+    <a href="mailto:lucasniu123@gmail.com">email ↗</a>
+    <a href="https://linkedin.com/in/lucasniu">linkedin ↗</a>
+    <a href="https://github.com/lucasniu28">github ↗</a>
+  </div>
+
+  <section>
+    <h2>coursework</h2>
+    <ul class="courses">
+      <li>Analog Signal Processing</li>
+      <li>Computer Systems &amp; Programming (C)</li>
+      <li>Intro to Electronics</li>
+      <li>Intro to Computing</li>
+      <li>Differential Equations</li>
+      <li>Linear Algebra</li>
+    </ul>
+  </section>
+  <section>
+    <h2>skills</h2>
+    <dl>
+      <dt>Languages</dt><dd>Python, Java, C</dd>
+      <dt>Tools</dt><dd>LTspice, PSpice, scikit-learn, pandas, NumPy, Matplotlib, Gymnasium</dd>
+      <dt>CAD</dt><dd>Altium Designer, Autodesk Inventor, Fusion 360</dd>
+    </dl>
+  </section>
+</main>
+
+<aside aria-label="Animation preview">
+<div class="controls"><strong>Background</strong><span id="hint">Move your mouse · Use ← → to switch</span><label>Intensity<input id="level" type="range" min="10" max="100" value="60"></label><button id="solo">Hide text</button><button id="pause">Pause</button></div><div id="choices"></div></aside>
+<script>
+const $=id=>document.getElementById(id),canvas=$('waves'),c=canvas.getContext('2d'),{sin,cos,PI,atan2,hypot,abs,pow,random}=Math,tau=2*PI;
+let w,h,d,t=0,mode=0,stop=false,last=0,x=.76,y=.36,u=x,v=y,active=false,points=[],routes=[],cache=document.createElement('canvas'),g=cache.getContext('2d');
+const blue='#7394ff',ice='#69e2ff',purple='#b19aff';
+function path(col,a,width=1){c.beginPath();c.strokeStyle=col;c.globalAlpha=a;c.lineWidth=width}
+function line(X,Y,A,B){c.moveTo(X,Y);c.lineTo(A,B)}
+function dot(X,Y,r,col,a){c.globalAlpha=a;c.fillStyle=col;c.beginPath();c.arc(X,Y,r,0,tau);c.fill()}
+function glow(X,Y,r,col,a){let grad=c.createRadialGradient(X,Y,0,X,Y,r);grad.addColorStop(0,col);grad.addColorStop(1,col+'00');c.fillStyle=grad;c.globalAlpha=a;c.fillRect(X-r,Y-r,2*r,2*r)}
+function grid(step){path(blue,.14);for(let i=0;i<w;i+=step)line(i,0,i,h);for(let j=0;j<h;j+=step)line(0,j,w,j);c.stroke()}
+function setup(){
+ w=innerWidth;h=innerHeight;d=Math.min(2,devicePixelRatio||1);canvas.width=w*d;canvas.height=h*d;c.setTransform(d,0,0,d,0,0);
+ points=Array.from({length:Math.min(2200,w*h/430+450)},()=>[random()*w,random()*h,random()*6]);
+ cache.width=Math.min(550,Math.ceil(w/2));cache.height=Math.ceil(cache.width*h/w);
+ routes=[];let size=Math.min(140,w*.23,h*.22);
+ for(let [X,Y,s] of [[w*.83,h*.32,size],[w*.13,h*.68,size*.73]]){
+ for(let k=0;k<4;k++)for(let j=-5;j<=5;j++){
+ let f=cos(k*PI/2),b=sin(k*PI/2),q=j*s/13,l=s*(.85+.1*(5-abs(j))),m=q*2.5,n=l+abs(m),end=n+45+((j+6)*83+k*31)%320;
+ routes.push([[s/2,q],[l,q],[n,q+m],[end,q+m]].map(([a,z])=>[X+f*a-b*z,Y+b*a+f*z]))}}
+}
+function field(){
+ let A=w*.13,B=h*(.32+.09*cos(t*.4)),D=w*(.8+.05*cos(.28*t)),E=h*(.57+.12*sin(t*.48));
+ let dx=D-A,dy=E-B,L=hypot(dx,dy);
+ for(let j=-35;j<=35;j++){
+ let a=j/36*3.05,col=j%4?blue:ice;
+ path(col,.34+.16*cos(j*.43+t),j%4?.85:1.45);
+ let phase=(t*.12+j*.618+30)%1,px,py;
+ for(let i=0;i<=150;i++){
+ let z=i/150,r=(z-.5)*10,b=Math.cosh(r)+cos(a),p=.5+.5*Math.sinh(r)/b,q=.5*sin(a)/b;
+ let X=A+dx*p-dy*q,Y=B+dy*p+dx*q;
+ let bend=70*Math.exp(-((X-x*w)**2+(Y-y*h)**2)/43000);
+ X+=bend*cos(t*.7);Y+=bend*sin(t*.7)+12*sin(X/220+t*.6);
+ c.lineTo(X,Y);if(i===Math.floor(phase*150)){px=X;py=Y}}
+ c.stroke();glow(px,py,9,ice,.45);dot(px,py,1.55,ice,.95)
+ }glow(A,B,105,blue,.4);glow(D,E,125,ice,.32)
+}
+function pcb(){
+ let s=Math.min(140,w*.23,h*.22);
+ for(let [X,Y,S] of [[w*.83,h*.32,s],[w*.13,h*.68,s*.73]]){
+ c.save();c.translate(X,Y);path(blue,.65,1.5);c.strokeRect(-S/2,-S/2,S,S);c.strokeRect(-S*.41,-S*.41,S*.82,S*.82);
+ for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++)dot(i*S/10,j*S/10,S*.014,ice,.3+.2*sin(t*2+i+j));c.restore()}
+ routes.forEach((p,i)=>{
+ let [X,Y]=p[3],col=i%3?blue:ice;path(col,.36,1.25);for(let a of p)c.lineTo(...a);c.stroke();path(col,.7);c.arc(X,Y,3,0,tau);c.stroke();
+ let z=(t*(.21+.05*(i%4))+i*.721)%1;
+ if(i%3&&hypot(X-x*w,Y-y*h)>160)return;
+ for(let k=0;k<14;k++){let f=(z-k*.004)*3;if(f<0)break;let n=Math.floor(f),a=p[n],b=p[n+1],U=a[0]+(b[0]-a[0])*(f-n),V=a[1]+(b[1]-a[1])*(f-n);dot(U,V,1.55,ice,1-k/14);if(!k)glow(U,V,13,ice,.7)}
+ })
+}
+function rf(){
+ let W=cache.width,H=cache.height,img=g.createImageData(W,H),data=img.data,scale=w/W,A=.12*w,B=h*.64,D=w*(.69+.21*x),E=h*(.08+.49*y),k=tau/52;
+ for(let j=0,n=0;j<H;j++)for(let i=0;i<W;i++,n+=4){
+ let X=i*scale,Y=j*scale,a=X-A,b=Y-B,p=X-D,q=Y-E;
+ let r=Math.sqrt(a*a+b*b),s=Math.sqrt(p*p+q*q),l=cos(r*k-t*3),m=cos(s*k-t*3.3),f=(l+m)/2;
+ data[n]=90;data[n+1]=f>0?201:125;data[n+2]=255;data[n+3]=115*f*f+21*(l*l+m*m)}
+ g.putImageData(img,0,0);c.globalAlpha=1;c.drawImage(cache,0,0,w,h);
+ for(let [X,Y] of [[A,B],[D,E]]){glow(X,Y,65,ice,.55);dot(X,Y,4,ice,1);path(ice,.9);c.arc(X,Y,11,0,tau);c.stroke()}
+}
+
+function scope(){
+ grid(48);
+ for(let k=0;k<3;k++){
+ let base=h*(.22+.255*k),col=[ice,blue,purple][k];path(col,.3);line(0,base,w,base);c.stroke();
+ function wave(i){let a=i*.019*(.6+x)-t*2.7,b=.105*h*(.7+y);
+ return base+b*[.85*sin(a)*cos(i*.004+t*.65),.5*sin(a*1.4)+.26*cos(a*3.1)+.14*sin(a*6),.7*Math.tanh(5*sin(a*.61))+.08*sin(8*a)][k]}
+ let head=w*((t*.195+k*.29)%1);
+ for(let j=0;j<2;j++){let grad=c.createLinearGradient(0,0,w,0),f=head/w;
+ grad.addColorStop(0,col+'66');grad.addColorStop(Math.max(0,f-.23),col+'90');grad.addColorStop(f,col);grad.addColorStop(Math.min(1,f+.002),col+'33');grad.addColorStop(1,col+'55');
+ path(grad,j?1:.13,j?1.65:8);for(let i=0;i<=w;i+=2)c.lineTo(i,wave(i));c.stroke()}
+ glow(head,wave(head),20,col,.8);dot(head,wave(head),3,'#ffffff',1)
+ }}
+function array(){
+ let X=w*.76,Y=h*.51,R=Math.min(h*.43,w*.52),angle=.98*sin(t*.63)+(y-.5)*.45;
+ c.save();c.translate(X,Y);
+ for(let i=1;i<=6;i++){path(blue,.28);c.arc(0,0,R*i/6,0,tau);c.stroke()}
+ path(blue,.23);for(let a=0;a<tau-.01;a+=PI/12)line(0,0,R*cos(a),R*sin(a));c.stroke();
+ for(let k=9;k>=0;k--){
+ let a=angle-k*.022,phi=sin(a);path(k?blue:ice,k?.13:.98,k?1:1.8);
+ for(let i=0;i<=880;i++){let z=PI*(i/880-.5),b=PI*.5*(sin(z)-phi),v=abs(b)<1e-6?1:abs(sin(10*b)/(10*sin(b))),r=R*pow(v,.56);
+ c.lineTo(-r*cos(z),r*sin(z))}
+ c.closePath();c.stroke();c.fillStyle=blue;c.globalAlpha=k?.025:.15;c.fill()}
+ for(let i=-4.5;i<=4.5;i++){let Y=i*R*.042;dot(0,Y,2.6,ice,.85);glow(0,Y,14,ice,.45+.4*sin(i*PI*sin(angle)+t*5))}
+ for(let j=0;j<7;j++){let r=R*((t*.34+j/7)%1);path(ice,.52);c.arc(0,0,r,PI-angle-.1,PI-angle+.1);c.stroke()}c.restore()
+}
+function flow(dt){
+ for(let p of points){
+ let [X,Y,age]=p,a=1.9*sin(X*.004+t*.26)+1.35*cos(Y*.006-t*.35)+.5*sin((X+Y)*.009);
+ let U=X-w*x,V=Y-h*y,r=1+Math.sqrt(U*U+V*V),b=2.8*Math.exp(-r/175),vx=cos(a)-V/r*b,vy=sin(a)+U/r*b;
+ let speed=dt*(43+age*14);p[0]+=speed*vx;p[1]+=speed*vy;p[2]+=dt;
+ if(p[2]>6||X<0||Y<0||X>w||Y>h){p[0]=random()*w;p[1]=random()*h;p[2]=0;continue}
+ let col=sin(X*.007+Y*.006+t*.3)>0?ice:blue;
+ path(col,.62*sin(age*PI/6),1.25);line(X,Y,X-vx*9,Y-vy*9);c.stroke();dot(X,Y,1.1,col,sin(age*PI/6))
+ }}
+const effects=[field,pcb,rf,scope,array,flow],names=['EM field','PCB traces','RF waves','Scope','Antenna array','Particle flow'];
+function select(n){mode=(n+6)%6;[...$('choices').children].forEach((el,i)=>el.setAttribute('aria-pressed',i===mode));c.clearRect(0,0,w,h);draw(0)}
+names.forEach((name,i)=>{let el=document.createElement('button');el.innerHTML='<small>0'+(i+1)+'</small>'+name;el.onclick=()=>select(i);$('choices').append(el)});
+function draw(dt){
+ t+=dt;x+=(u-x)*.085;y+=(v-y)*.085;
+ c.globalAlpha=1;c.globalCompositeOperation='source-over';
+ if(mode===5&&dt){c.globalCompositeOperation='destination-out';c.fillStyle='rgba(0,0,0,'+(1-Math.exp(-dt*5))+')';c.fillRect(0,0,w,h);c.globalCompositeOperation='source-over'}else c.clearRect(0,0,w,h);
+ effects[mode](dt);
+}
+function frame(ms){if(!stop&&ms-last>=(mode===2?31:15)){draw(Math.min(.05,(ms-last)/1000));last=ms}requestAnimationFrame(frame)}
+function intensity(){canvas.style.opacity=$('level').value/100*(document.body.classList.contains('clean')?1:.72)}
+$('level').oninput=intensity;
+$('solo').onclick=()=>{let s=document.body.classList.toggle('clean');$('solo').textContent=s?'Show text':'Hide text';document.querySelector('main').inert=document.querySelector('header').inert=s;intensity()};
+$('pause').onclick=()=>{stop=!stop;$('pause').textContent=stop?'Play':'Pause'};
+addEventListener('pointermove',e=>{if(!e.target.closest('aside')){u=e.clientX/w;v=e.clientY/h}});
+addEventListener('resize',()=>{setup();draw(0)});
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='ArrowRight')select(mode+1);if(e.key==='ArrowLeft')select(mode-1);if(/^[1-6]$/.test(e.key))select(+e.key-1)});
+setup();intensity();select(0);requestAnimationFrame(frame);
+</script></body></html>

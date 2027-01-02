@@ -30,19 +30,45 @@
   <article>
     <h1>Reinforcement learning for a reconfigurable intelligent surface</h1>
 
-    <p>I wanted to see how close a reinforcement learning agent could get to the maximum received power when it could control just four phase shifts. I built a Gymnasium environment that simulates signal propagation through a 2 × 2 reconfigurable intelligent surface (RIS).</p>
+    <p>Once I found a way to get a strong radio signal at the receiver, I wanted to know what would happen if I moved it. Could a reinforcement learning agent adjust the reflections that had made the signal strong in the first place?</p>
 
-    <!-- Copy the figure below anywhere between paragraphs. Remove the comment
-         markers and replace the file path, alt text and caption before saving.
-    <figure>
-      <img src="images/ris/example.png" alt="Describe what the image shows" loading="lazy">
-      <figcaption>Explain what to notice in this image.</figcaption>
+    <p>I explored that question in simulation with a reconfigurable intelligent surface (RIS). Think of a panel made up of small elements that each reflect a radio wave. The path from the transmitter to the receiver is slightly different through each element. If the peak of one reflected wave arrives with the trough of another, the two can cancel. The surface lets me shift the phase of each reflection so that more of the peaks arrive together.</p>
+
+    <p>I built a custom Gymnasium environment where the agent could try a set of phase shifts and get a score based on the power at the receiver. For each element, I calculated both legs of the trip, from the transmitter to the element and from the element to the receiver. I added the reflected waves, accounting for the distance each one traveled and the phase shift the agent chose. Squaring the magnitude of the combined signal gave me the received power in the model.</p>
+
+    <p>I started with a 3 × 3 surface and kept the transmitter and receiver still. The agent could choose any phase angle for each of the nine elements. With the paths fixed, a good set of angles stayed good. Using Proximal Policy Optimization (PPO), the agent learned a configuration that brought the received power close to the theoretical maximum.</p>
+
+    <p>In TensorBoard, the mean reward per episode climbed to about 630 by 700,000 training steps. It stayed near that level for much of the run, with occasional dips and a larger decline toward the end. That gave me a baseline for what the agent could do when the geometry stayed the same.</p>
+
+    <!-- TensorBoard export: image(2).png -->
+    <figure hidden>
+      <a href="images/ris/stationary-ppo.png">
+        <img src="images/ris/stationary-ppo.png" width="1153" height="581" alt="PPO reward rises, levels off near 630, then falls to about 500 late in training." onload="this.closest('figure').hidden = false">
+      </a>
+      <figcaption>Fixed transmitter and receiver · 3 × 3 surface · Continuous phase control. The vertical axis shows mean episode reward, not a percentage.</figcaption>
     </figure>
-    -->
 
-    <p>I used a closed-form equation for received power to calculate the reward. Over more than 50 training runs, I adjusted the reward scale to help the agents converge faster and more consistently.</p>
+    <p>Then I started moving both the transmitter and receiver by small random amounts at regular intervals. Even a small change in path length can shift where a wave’s peak lands. A set of phases that worked a moment earlier could now cause the reflections to cancel.</p>
 
-    <p>I benchmarked A2C and PPO in simulation. Received power reached 98% of the calculated optimum. When I randomly moved the transmitter and receiver, it recovered to at least 95% of the optimum for the new positions.</p>
+    <p>The agent struggled to learn with nine continuously adjustable phases once I introduced movement. I reduced the array to 2 × 2 and gave each element 16 possible angles, spaced 22.5° apart. The agent now made four decisions per step, with 65,536 possible combinations. Its inputs were the four current phase settings and the three coordinates of each endpoint.</p>
+
+    <p>Movement also made raw power harder to interpret. If the receiver moved farther away, even perfectly aligned reflections could deliver less power. How much of a drop came from the new positions, and how much came from choosing the wrong phases?</p>
+
+    <p>To separate those effects, I used an equation from the research literature to calculate the maximum received power for the current positions and array geometry. The calculation assumes that all the reflections arrive in phase. I divided the simulated power by that maximum and multiplied by 100. A reward of 95 meant the chosen settings delivered 95% of the power possible with ideal phase alignment at those positions.</p>
+
+    <!-- TensorBoard export: image(3).png -->
+    <figure hidden>
+      <a href="images/ris/moving-a2c.png">
+        <img src="images/ris/moving-a2c.png" width="1156" height="601" alt="A2C mean episode reward repeatedly drops toward zero and climbs back into the 90s." onload="this.closest('figure').hidden = false">
+      </a>
+      <figcaption>Moving transmitter and receiver · 2 × 2 surface · 16 phase settings per element. This run uses a 0–100 reward scale, so the two plots have different vertical scales.</figcaption>
+    </figure>
+
+    <p>In the moving experiment, I used Advantage Actor-Critic (A2C). The most useful part of the training curve was what happened after each sharp drop. When the positions changed, the reward often fell steeply, then climbed back into the 90s as the agent adjusted. Some recoveries were quick. Other times the signal stayed weak for longer. I saw recoveries to 95% or more of the calculated maximum, but keeping the signal strong through a move was still an open problem.</p>
+
+    <p>Across my experiments, I tuned the reward scaling over more than 50 training runs and reached 98% of the calculated maximum received power in simulation. Because I changed the array size, phase settings and learning algorithm between these two runs, the curves alone can’t tell me which change helped the most.</p>
+
+    <p><a href="https://github.com/lucasniu28/RIS-Project/blob/main/env.py">Gymnasium environment</a> · <a href="https://github.com/lucasniu28/RIS-Project/blob/main/equation.py">Received power calculations</a></p>
   </article>
 </main>
 </body>

@@ -6,7 +6,7 @@ const projects = [
   {
     slug: 'ris',
     title: 'Reinforcement Learning for Reconfigurable Intelligent Surface Optimization',
-    summary: 'Built a custom Gymnasium environment for a 2x2 Reconfigurable Intelligent Surface (RIS), modeling phase shifts and signal propagation for reinforcement learning.',
+    summary: 'Built a Gymnasium simulation to test how well a reinforcement learning agent could tune a reflecting surface as the transmitter and receiver moved.',
     //metrics: ['98% of calculated optimal received power', 'A2C/PPO', 'Gymnasium']
   },
   {

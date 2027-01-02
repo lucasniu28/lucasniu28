@@ -39,7 +39,7 @@ const list = document.querySelector('#projects');
 if (list) projects.forEach((project, i) => {
   const number = String(i+1).padStart(2,'0');
   const row = element(list, 'a', '', 'entry');
-  row.href = 'projects/' + project.slug + '.html';
+  row.href = 'projects/' + project.slug + '.html?v=nav2';
   const copy = element(row,'div','','copy');
   element(copy,'div','PROJECT ' + number + (project.status ? ' / ' + project.status : ''),'date');
   element(copy,'h2',project.title);

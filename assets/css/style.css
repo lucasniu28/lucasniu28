@@ -82,8 +82,20 @@ a.meta {color:var(--blue)}
 .notebook img {display:block; max-width:100%; height:auto; margin-inline:auto}
 .notebook figcaption {margin-top:10px; color:var(--gray); font:13px/1.55 var(--mono)}
 .notebook figcaption::before {content:"FIG. " counter(illustration,decimal-leading-zero) "  "; white-space:pre; color:var(--blue)}
-.notebook footer {margin-top:38px; padding-top:16px; border-top:1px solid var(--line); flex-wrap:wrap; gap:8px; font-size:clamp(11px,3.4vw,13px)}
-.notebook footer [rel="next"] {margin-left:auto}
+.notebook footer {
+  position:sticky;
+  bottom:0;
+  z-index:1;
+  background:var(--paper);
+  margin-top:38px;
+  padding:4px 0 calc(4px + env(safe-area-inset-bottom, 0px));
+  border-top:1px solid var(--line);
+  gap:8px;
+  font-size:clamp(11px,3.4vw,13px);
+}
+.notebook footer a {display:flex; align-items:center; min-height:44px; color:var(--blue)}
+.notebook footer [rel="next"] {margin-left:auto; text-align:right}
+.notebook article a {scroll-margin-bottom:72px}
 
 @media(max-width:600px){
   .entry {display:block; padding:16px 0; font-size:16px}

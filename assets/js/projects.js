@@ -5,7 +5,7 @@
 const projects = [
   {
     slug: 'ris',
-    title: 'Reinforcement learning for a reconfigurable intelligent surface',
+    title: 'Reinforcement Learning for Reconfigurable Intelligent Surface Optimization',
     summary: 'Built a custom Gymnasium environment for a 2x2 Reconfigurable Intelligent Surface (RIS), modeling phase shifts and signal propagation for reinforcement learning.',
     //metrics: ['98% of calculated optimal received power', 'A2C/PPO', 'Gymnasium']
   },

@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lucas Niu · Logo preview</title>
+<style>@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap');
+:root {
+  color-scheme:dark; --paper:#16181d; --ink:#f2f0e9; --blue:#91a4ff; --gray:#b9bbc5; --line:#50525b;
+  --mono:'IBM Plex Mono',Consolas,monospace;
+  background:var(--paper); color:var(--ink);
+}
+* {box-sizing:border-box}
+body {font:19px/1.52 Newsreader,Georgia,serif; margin:0 auto; width:min(92%,1030px); display:grid; grid-template-columns:175px minmax(0,705px); gap:7%; padding:clamp(48px,8vh,100px) 0 100px}
+.skip {position:absolute; left:1rem; top:-5rem}
+.skip:focus {top:1rem}
+header {position:sticky; top:48px; align-self:start}
+.mark {display:block; width:54px; margin:5px 0 42px}
+a {color:var(--blue); text-underline-offset:4px; text-decoration-thickness:1px}
+a:hover {text-decoration:underline; text-decoration-thickness:2px}
+:focus-visible {outline:2px solid var(--blue); outline-offset:4px}
+nav,.meta,.links,dt,.date {font:13px/1.6 var(--mono)}
+nav a {display:block; padding:11px 0; border-top:1px solid var(--line); text-decoration:none; color:inherit; font-size:15px}
+nav a:last-child {border-bottom:1px solid var(--line)}
+nav span {font-size:12px; margin-right:18px; color:var(--gray)}
+[aria-current], [aria-current] span, .date, dt {color:var(--blue)}
+h1,h2,p,dl,dd,ul,ol {margin:0}
+h1,h2 {font-weight:500; line-height:1.07; letter-spacing:-.04em}
+h1 {font-size:clamp(55px,6.4vw,84px); margin-bottom:18px}
+h2 {font-size:clamp(29px,3vw,36px); margin-bottom:16px; letter-spacing:-.025em}
+p+p {margin-top:14px}
+.intro {font-size:clamp(21px,2vw,24px); line-height:1.36; max-width:59ch; text-wrap:pretty}
+.meta {color:var(--gray)}
+.links {display:flex; flex-wrap:wrap; gap:10px 24px; margin-top:18px; font-size:14px}
+.links a {text-decoration:none}
+.links a:hover {text-decoration:underline}
+section {margin-top:44px; border-top:1px solid var(--line); padding-top:26px}
+#waves {position:fixed; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none}
+.courses {list-style:none; padding:0; columns:2; line-height:1.65; font-size:18px}
+.courses li {break-inside:avoid}
+dl {display:grid; grid-template-columns:110px 1fr; gap:12px}
+dt {padding-top:4px}
+.timeline {padding:0; margin:48px 0 0 5px; list-style:none}
+.timeline > li {border-left:1px solid var(--line); padding:0 0 48px 32px; position:relative}
+.timeline > li:last-child {padding-bottom:0}
+.timeline > li:before {content:''; background:var(--blue); width:9px; height:9px; position:absolute; left:-5px; top:6px}
+.duties {list-style:disc; margin-top:16px; padding-left:1.1em}
+.duties li + li {margin-top:12px}
+.duties li::marker {color:var(--blue)}
+.timeline h2 {margin:11px 0 8px}
+.timeline .meta {margin-top:4px}
+@media(max-width:850px) {
+  body {display:block; width:min(90%,705px); padding-top:24px}
+  header {display:grid; grid-template-columns:1fr auto; align-items:center; position:static; margin-bottom:38px}
+  .mark {margin:0}
+  nav {grid-area:2/1/3/3; display:flex; justify-content:space-between; border-block:1px solid var(--line); margin-top:14px}
+  nav a,nav a:last-child {border:0; font-size:14px}
+  nav span {margin-right:6px}
+}
+@media(max-width:600px) {
+  .courses {columns:1}
+  .links {gap:10px 16px; font-size:13px}
+  .meta {font-size:12px}
+  dl {grid-template-columns:1fr; gap:4px}
+  dd {margin-bottom:10px}
+  .timeline > li {padding-left:20px}
+  nav span {display:none}
+}
+
+/* Project index and detail pages */
+a.meta {color:var(--blue)}
+#projects {margin-top:14px; border-bottom:1px solid var(--line)}
+.entry {display:grid; grid-template-columns:minmax(0,1fr) 20px; gap:20px; padding:22px 0; border-top:1px solid var(--line); text-decoration:none; color:inherit; font-size:17px; line-height:1.35}
+.entry:hover {text-decoration:none}
+.entry:hover h2,.arrow {color:var(--blue)}
+.entry h2 {font-size:26px; line-height:1.1; font-weight:500; margin:6px 0; letter-spacing:-.02em}
+/* Notebook entries: paragraphs and captioned images in reading order. */
+.notebook {min-width:0; overflow-wrap:anywhere}
+.folio {display:flex; justify-content:space-between; align-items:center; font:13px/1.6 var(--mono); color:var(--gray)}
+.folio span {letter-spacing:.08em}
+.folio a {text-decoration:none}
+.folio a:hover {text-decoration:underline}
+.notebook article {counter-reset:illustration}
+.notebook h1 {font-size:clamp(34px,4vw,50px); line-height:1.08; text-wrap:balance; margin:24px 0 28px; padding-bottom:24px; border-bottom:1px solid var(--line)}
+.notebook p {max-width:62ch; font-size:clamp(18px,1.6vw,21px); line-height:1.58; text-wrap:pretty}
+.notebook p+p {margin-top:1em}
+.notebook figure {margin:2rem 0; counter-increment:illustration}
+.notebook img {display:block; max-width:100%; height:auto; margin-inline:auto}
+.notebook figcaption {margin-top:10px; color:var(--gray); font:13px/1.55 var(--mono)}
+.notebook figcaption::before {content:"FIG. " counter(illustration,decimal-leading-zero) "  "; white-space:pre; color:var(--blue)}
+.notebook footer {
+  position:sticky;
+  bottom:0;
+  z-index:1;
+  background:var(--paper);
+  margin-top:38px;
+  padding:4px 0 calc(4px + env(safe-area-inset-bottom, 0px));
+  border-top:1px solid var(--line);
+  gap:8px;
+  font-size:clamp(11px,3.4vw,13px);
+}
+.notebook footer a {display:flex; align-items:center; min-height:44px; color:var(--blue)}
+.notebook footer [rel="next"] {margin-left:auto; text-align:right}
+.notebook article a {scroll-margin-bottom:72px}
+
+@media(max-width:600px){
+  .entry {display:block; padding:16px 0; font-size:16px}
+  .entry h2 {font-size:21px}
+  .arrow {display:none}
+  .entry .date {font-size:11px}
+}
+
+body{padding-bottom:225px}
+#picker{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);width:min(96vw,906px);border:1px solid #404656;background:#10131bf5;padding:12px;border-radius:16px;box-shadow:0 12px 40px #0006;font:13px var(--mono);z-index:10}
+#bar{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+#bar span{color:var(--gray);font-size:11px;margin-left:auto}
+#buttons{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+button{font:inherit;border:1px solid #373d4d;cursor:pointer;background:#1a1e28;color:var(--ink);border-radius:9px;padding:6px 10px;touch-action:manipulation}
+#buttons button{display:grid;justify-items:center;align-items:center;gap:3px;padding:6px 0;color:var(--blue);font-size:11px}
+#buttons small{color:var(--gray);font-size:11px}
+button:hover,#buttons button[aria-pressed=true]{border-color:var(--blue);background:#273250}
+#buttons button[aria-pressed=true] small{color:white}
+#buttons button:hover{background:#222939}
+#picker.big #buttons{grid-template-columns:repeat(4,1fr)}
+.big svg{width:min(13vw,20vh);height:min(10vw,15vh)}
+.big #buttons button{padding:15px 0}
+#picker.big{max-height:82svh;overflow:auto}
+.signal{stroke:#dffbff;stroke-width:3;stroke-dasharray:7 110;opacity:0;filter:drop-shadow(0 0 2px #57ccff)}
+@media(prefers-reduced-motion:no-preference){
+:is(.mark,button):hover .signal,.mark .signal{animation:pulse 1.2s ease-in-out}
+:is(.mark,button):hover .signal{animation-iteration-count:infinite}
+@keyframes pulse{0%{stroke-dashoffset:8;opacity:0}15%,85%{opacity:1}100%{stroke-dashoffset:-102;opacity:0}}}
+@media(max-width:720px){#buttons{grid-template-columns:repeat(4,1fr)}#bar span{display:none}#bar{justify-content:space-between;font-size:12px}#picker{bottom:7px;padding:8px}#buttons button{padding:4px 0}body{padding-bottom:265px}#picker.big #buttons{grid-template-columns:repeat(2,1fr)}.big svg{width:25vw;height:18vw}}
+</style></head>
+<body>
+<canvas id="waves" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a class="mark" href="https://lucasniu28.github.io/index.html" target="_blank" aria-label="Lucas Niu home">
+    
+  </a>
+  <nav aria-label="Portfolio">
+    <a href="https://lucasniu28.github.io/index.html" target="_blank" aria-current="page"><span>01</span>about me</a>
+    <a href="https://lucasniu28.github.io/projects.html" target="_blank"><span>02</span>projects</a>
+    <a href="https://lucasniu28.github.io/experience.html" target="_blank"><span>03</span>experience</a>
+  </nav>
+</header>
+<main id="main">
+  <h1>Lucas Niu</h1>
+  <p class="intro">I study electrical engineering at UIUC, and I'm interested in circuit design and RF systems.</p>
+  <p class="meta">B.S. Electrical Engineering &nbsp; / &nbsp; May 2029</p>
+  <div class="links">
+    <a href="mailto:lucasniu123@gmail.com">email ↗</a>
+    <a href="https://linkedin.com/in/lucasniu">linkedin ↗</a>
+    <a href="https://github.com/lucasniu28">github ↗</a>
+  </div>
+
+  <section>
+    <h2>coursework</h2>
+    <ul class="courses">
+      <li>Analog Signal Processing</li>
+      <li>Computer Systems &amp; Programming (C)</li>
+      <li>Intro to Electronics</li>
+      <li>Intro to Computing</li>
+      <li>Differential Equations</li>
+      <li>Linear Algebra</li>
+    </ul>
+  </section>
+  <section>
+    <h2>skills</h2>
+    <dl>
+      <dt>Languages</dt><dd>Python, Java, C</dd>
+      <dt>Tools</dt><dd>LTspice, PSpice, scikit-learn, pandas, NumPy, Matplotlib, Gymnasium</dd>
+      <dt>CAD</dt><dd>Altium Designer, Autodesk Inventor, Fusion 360</dd>
+    </dl>
+  </section>
+</main>
+
+<aside id="picker" aria-label="Logo preview">
+<div id="bar"><strong aria-live="polite" id="selection"></strong><span>Use 1–8 or ← → to switch</span><button id="zoom" aria-pressed="false">Enlarge logos</button></div>
+<div id="buttons"></div>
+</aside>
+<script>// PCB traces shared by all portfolio pages.
+(() => {
+  const canvas = document.querySelector('#waves');
+  const ctx = canvas?.getContext('2d');
+  if (!ctx) return;
+
+  // The preview applies a 72% multiplier while portfolio text is visible.
+  const intensity = 0.5;
+  canvas.style.opacity = String(intensity * 0.72);
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const blue = '#7394ff', cyan = '#69e2ff';
+  const routes = [];
+  let chips, width, height, frame, last = 0, time = 0;
+  let x = 0.76, y = 0.36, targetX = x, targetY = y;
+
+  function resize() {
+    width = canvas.clientWidth;
+    height = canvas.clientHeight;
+    const scale = Math.min(2, devicePixelRatio || 1);
+    canvas.width = width * scale;
+    canvas.height = height * scale;
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    const size = Math.min(140, width * .23, height * .22);
+    chips = [[width * .83, height * .32, size], [width * .13, height * .68, size * .73]];
+    routes.length = 0;
+    for (const [cx, cy, s] of chips) {
+      for (let side = 0; side < 4; side++) {
+        const cos = Math.cos(side * Math.PI / 2), sin = Math.sin(side * Math.PI / 2);
+        for (let pin = -5; pin <= 5; pin++) {
+          const offset = pin * s / 13;
+          const start = s * (.85 + .1 * (5 - Math.abs(pin)));
+          const bend = offset * 2.5;
+          const turn = start + Math.abs(bend);
+          const end = turn + 45 + ((pin + 6) * 83 + side * 31) % 320;
+          const points = [[s/2, offset], [start, offset], [turn, offset + bend], [end, offset + bend]];
+          routes.push(points.map(([a, b]) => [cx + cos*a - sin*b, cy + sin*a + cos*b]));
+        }
+      }
+    }
+    draw();
+  }
+
+  function dot(px, py, radius, alpha) {
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = cyan;
+    ctx.beginPath();
+    ctx.arc(px, py, radius, 0, 2 * Math.PI);
+    ctx.fill();
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, width, height);
+    for (const [cx, cy, s] of chips) {
+      ctx.strokeStyle = blue;
+      ctx.globalAlpha = .65;
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(cx - s/2, cy - s/2, s, s);
+      ctx.strokeRect(cx - s*.41, cy - s*.41, s*.82, s*.82);
+      for (let i = -3; i <= 3; i++) {
+        for (let j = -3; j <= 3; j++) {
+          dot(cx + i*s/10, cy + j*s/10, s*.014, .3 + .2*Math.sin(time*2 + i + j));
+        }
+      }
+    }
+    routes.forEach((points, i) => {
+      const [ex, ey] = points[3];
+      ctx.strokeStyle = i % 3 ? blue : cyan;
+      ctx.globalAlpha = .36;
+      ctx.lineWidth = 1.25;
+      ctx.beginPath();
+      for (const [px, py] of points) ctx.lineTo(px, py);
+      ctx.stroke();
+      ctx.globalAlpha = .7;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(ex, ey, 3, 0, 2*Math.PI);
+      ctx.stroke();
+
+      // Activate extra signals near the pointer.
+      if (i % 3 && Math.hypot(ex - x*width, ey - y*height) > 160) return;
+      const phase = (time * (.21 + .05*(i % 4)) + i*.721) % 1;
+      for (let k = 0; k < 14; k++) {
+        const f = (phase - k*.004) * 3;
+        if (f < 0) break;
+        const n = Math.floor(f), a = points[n], b = points[n+1];
+        const px = a[0] + (b[0]-a[0])*(f-n), py = a[1] + (b[1]-a[1])*(f-n);
+        dot(px, py, 1.55, 1-k/14);
+        if (k === 0) {
+          const glow = ctx.createRadialGradient(px, py, 0, px, py, 13);
+          glow.addColorStop(0, cyan);
+          glow.addColorStop(1, cyan + '00');
+          ctx.fillStyle = glow;
+          ctx.globalAlpha = .7;
+          ctx.fillRect(px-13, py-13, 26, 26);
+        }
+      }
+    });
+  }
+
+  function animate(now) {
+    if (now - last >= 15) {
+      time += Math.min(.05, (now-last)/1000);
+      last = now;
+      x += (targetX-x)*.085;
+      y += (targetY-y)*.085;
+      draw();
+    }
+    frame = requestAnimationFrame(animate);
+  }
+
+  function syncMotion() {
+    cancelAnimationFrame(frame);
+    if (!reduced.matches && !document.hidden) frame = requestAnimationFrame(animate);
+  }
+
+  window.addEventListener('pointermove', e => {
+    targetX = e.clientX / width;
+    targetY = e.clientY / height;
+  }, {passive:true});
+  window.addEventListener('resize', resize);
+  document.addEventListener('visibilitychange', syncMotion);
+  reduced.addEventListener('change', syncMotion);
+  resize();
+  syncMotion();
+})();
+</script>
+<script>
+const designs=[["PCB monogram","<path stroke-width=\"3.2\" d=\"M6 8V29L11 34H21L25 30V8L46 33V9\"/><path stroke-width=\"1.5\" d=\"M12 12V25L15 28H19M31 32V24L38 33\"/><g fill=\"var(--paper)\"><circle cx=\"6\" cy=\"7\" r=\"3.2\"/><circle cx=\"46\" cy=\"7\" r=\"3.2\"/><circle cx=\"12\" cy=\"11\" r=\"2\"/><circle cx=\"31\" cy=\"33\" r=\"2\"/></g>","M6 9V29L11 34H21L25 30V8L46 33V10"],["IC chip","<rect x=\"11\" y=\"5\" width=\"32\" height=\"32\" rx=\"4\"/><path d=\"M17 1V5M24 1V5M30 1V5M37 1V5M17 37V41M24 37V41M30 37V41M37 37V41M7 11H11M7 18H11M7 24H11M7 31H11M43 11H47M43 18H47M43 24H47M43 31H47\"/><path stroke-width=\"2.6\" d=\"M17 14V28H23M27 28V14L37 28V14\"/>","M11 29V9Q11 5 15 5H39Q43 5 43 9V33Q43 37 39 37H15Q11 37 11 33V29"],["XOR gate","<path d=\"M2 13H14M2 29H14M43 21H52M7 5Q20 21 7 37\"/><path stroke-width=\"2.8\" d=\"M13 5Q26 21 13 37Q34 37 44 21Q34 5 13 5Z\"/>","M2 13H17Q26 21 13 37Q34 37 44 21H52"],["Phased array","<path d=\"M11 34V23L6 16H16L11 23M27 34V23L22 16H32L27 23M43 34V23L38 16H48L43 23M4 35H50\"/><path stroke-width=\"1.8\" d=\"M10 8Q27 -4 44 8M16 11Q27 3 38 11\"/><circle cx=\"27\" cy=\"35\" r=\"2\" fill=\"currentColor\"/>","M10 8Q27 -4 44 8"],["MOSFET","<path stroke-width=\"2.6\" d=\"M3 28H18V10M24 9V14M24 18V24M24 28V33M24 11H39V2M24 31H39V40M24 21H39V31\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M24 21L32 16V26Z\"/><circle cx=\"39\" cy=\"31\" r=\"2.3\" fill=\"currentColor\"/>","M39 2V11H24V31H39V40"],["Orbital LN","<ellipse cx=\"27\" cy=\"21\" rx=\"27\" ry=\"12.8\" transform=\"rotate(-30 27 21)\" stroke-width=\"1.6\"/><path stroke=\"var(--paper)\" stroke-width=\"6\" d=\"M15 12V29H23M27 29V12L39 29V12\"/><path stroke-width=\"3\" d=\"M15 12V29H23M27 29V12L39 29V12\"/><circle cx=\"45\" cy=\"5.3\" r=\"2.7\" fill=\"currentColor\"/>","M3.62 34.5A27 12.8 -30 1 1 50.38 7.5A27 12.8 -30 1 1 3.62 34.5"],["Waveform LN","<path stroke-width=\"3\" d=\"M2 21C8 21 6 7 10 7V29Q10 33 14 33H20Q23 33 23 29V10C23 -5 40 47 40 31V10C40 2 44 21 52 21\"/>","M2 21C8 21 6 7 10 7V29Q10 33 14 33H20Q23 33 23 29V10C23 -5 40 47 40 31V10C40 2 44 21 52 21"],["Geometric LN","<path fill=\"currentColor\" stroke=\"none\" d=\"M5 6H11V30H22L18 36H5ZM22 6H28L43 26V6H49V36H43L28 16V36H22Z\"/>","M8 6V33H18M25 36V10L46 32V6"]];
+const picker=document.querySelector('#picker'),buttons=document.querySelector('#buttons'),zoom=document.querySelector('#zoom');
+function logo(i){
+ return '<svg width="54" height="42" viewBox="0 0 54 42" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+designs[i][1]+'<path class="signal" pathLength="100" d="'+designs[i][2]+'"/></svg>';
+}
+let current=0;
+function choose(i){
+ current=(i+8)%8;
+ document.querySelector('.mark').innerHTML=logo(current);
+ document.querySelector('#selection').textContent='0'+(current+1)+' / '+designs[current][0];
+ [...buttons.children].forEach((b,n)=>b.setAttribute('aria-pressed',n===current));
+}
+designs.forEach(([name],i)=>{
+ const b=document.createElement('button');
+ b.innerHTML=logo(i)+'<small>0'+(i+1)+'</small>';
+ b.setAttribute('aria-label',name);b.title=name;
+ b.onclick=()=>choose(i);buttons.append(b);
+});
+zoom.onclick=()=>{
+ const big=picker.classList.toggle('big');
+ zoom.setAttribute('aria-pressed',big);
+ zoom.textContent=big?'Actual size':'Enlarge logos';
+};
+addEventListener('keydown',e=>{
+ if(e.metaKey||e.altKey||e.ctrlKey)return;
+ if(/^[1-8]$/.test(e.key))choose(+e.key-1);
+ if(e.key==='ArrowRight')choose(current+1);
+ if(e.key==='ArrowLeft')choose(current-1);
+ if(e.key==='Escape'&&picker.classList.contains('big'))zoom.click();
+});
+choose(0);
+</script></body></html>
